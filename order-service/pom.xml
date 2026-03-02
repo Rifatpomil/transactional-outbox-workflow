@@ -22,7 +22,7 @@
     <spring.boot.version>4.0.2</spring.boot.version>
     <spring.version>7.0.4</spring.version>
     <flyway.version>11.8.2</flyway.version>
-    <wiremock.version>3.13.0</wiremock.version>
+    <wiremock.version>3.13.2</wiremock.version>
   </properties>
   <dependencies>
     <!-- ── Transactional Outbox (local) ── -->
