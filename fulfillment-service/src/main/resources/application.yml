@@ -1,0 +1,16 @@
+server:
+  port: 8082
+
+fulfillment:
+  # Number of calls to reject with 503 before accepting. Override via FULFILLMENT_FAIL_COUNT env var.
+  fail-count: ${FULFILLMENT_FAIL_COUNT:3}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

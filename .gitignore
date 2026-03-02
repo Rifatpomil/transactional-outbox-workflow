@@ -1,0 +1,12 @@
+**/.classpath
+**/.project
+**/.settings
+**/.factorypath
+/.idea
+/*.iml
+**/target/**
+*.iml
+**/.flattened-pom.xml
+.cursor
+**/mcps/**
+**/agent-transcripts/**
