@@ -5,6 +5,19 @@
 
 A flexible implementation of the [Transaction Outbox Pattern](https://microservices.io/patterns/data/transactional-outbox.html) for Java. `TransactionOutbox` has a clean, extensible API, very few dependencies and plays nicely with a variety of database platforms, transaction management approaches and application frameworks. Every aspect is highly configurable or overridable. It features out-of-the-box support for **Spring DI**, **Spring Txn**, **Guice**, **MySQL 5 & 8**, **PostgreSQL 11-16**, **Oracle 18 & 21**, **MS SQL Server 2017** and **H2**.
 
+### Demo: Order Service & Dashboard
+
+This repo includes a demo **order-service** and **fulfillment-service** that showcase the transactional outbox pattern. The order service also exposes an **AI-powered dashboard** with:
+
+- **Order stats** and list API
+- **AI recommendations** (e.g. frequently bought together)
+- **Smart search** over orders (by SKU, tenant, status)
+- **Anomaly detection** (high-value or unusual orders)
+- **Demand prediction** (7-day forecast)
+- **Order insights** (revenue summary, status breakdown)
+
+Run the order service and open `http://localhost:8081/` for the dashboard. See `order-service/DASHBOARD.md` for details.
+
 ## Contents
 
 1. [Why do I need it?](#why-do-i-need-it)
