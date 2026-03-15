@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.UUID;
+import org.springframework.data.domain.PageRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -113,6 +114,22 @@ public class OrderService {
     return orderRepository
         .findById(id)
         .orElseThrow(() -> new NoSuchElementException("Order not found: " + id));
+  }
+
+  public List<Order> listOrders(String tenantId, int page, int size) {
+    var pageable = PageRequest.of(page, size);
+    if (tenantId != null && !tenantId.isBlank()) {
+      return orderRepository.findByTenantIdOrderByCreatedAtDesc(tenantId.trim(), pageable);
+    }
+    return orderRepository.findAllByOrderByCreatedAtDesc(pageable);
+  }
+
+  public OrderStats getStats() {
+    long total = orderRepository.count();
+    long pending = orderRepository.countByStatus(OrderStatus.PENDING);
+    long confirmed = orderRepository.countByStatus(OrderStatus.CONFIRMED);
+    long cancelled = orderRepository.countByStatus(OrderStatus.CANCELLED);
+    return new OrderStats(total, pending, confirmed, cancelled);
   }
 
   // ── Private helpers ───────────────────────────────────────────────────────────
