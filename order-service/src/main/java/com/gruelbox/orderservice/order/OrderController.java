@@ -2,6 +2,7 @@ package com.gruelbox.orderservice.order;
 
 import jakarta.validation.Valid;
 import java.net.URI;
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -38,6 +40,19 @@ public class OrderController {
     Order order = orderService.createOrder(idempotencyKey, request);
     OrderResponse response = toResponse(order);
     return ResponseEntity.created(URI.create("/orders/" + order.getId())).body(response);
+  }
+
+  @GetMapping
+  public List<OrderResponse> listOrders(
+      @RequestParam(required = false) String tenantId,
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "20") int size) {
+    return orderService.listOrders(tenantId, page, size).stream().map(this::toResponse).toList();
+  }
+
+  @GetMapping("/stats")
+  public OrderStats getStats() {
+    return orderService.getStats();
   }
 
   @GetMapping("/{id}")
