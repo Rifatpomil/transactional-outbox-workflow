@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order & Fulfillment Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">◇</span>
+        <h1>Order Dashboard</h1>
+      </div>
+      <nav class="nav">
+        <button type="button" class="nav-btn active" data-view="overview">Overview</button>
+        <button type="button" class="nav-btn" data-view="orders">Orders</button>
+        <button type="button" class="nav-btn" data-view="ai">AI Insights</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section id="view-overview" class="view active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Orders</span>
+            <span class="stat-value" id="stat-total">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Pending</span>
+            <span class="stat-value stat-pending" id="stat-pending">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Confirmed</span>
+            <span class="stat-value stat-confirmed" id="stat-confirmed">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Cancelled</span>
+            <span class="stat-value stat-cancelled" id="stat-cancelled">—</span>
+          </div>
+        </div>
+        <div class="cards-row">
+          <div class="card card-wide">
+            <h2>AI Summary</h2>
+            <p class="insight-text" id="insight-summary">Loading…</p>
+          </div>
+          <div class="card">
+            <h2>Demand Forecast</h2>
+            <div id="demand-chart" class="demand-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-orders" class="view">
+        <div class="toolbar">
+          <input type="text" id="search-orders" class="input-search" placeholder="Search by SKU, tenant, status…">
+          <button type="button" id="btn-refresh-orders" class="btn btn-primary">Refresh</button>
+        </div>
+        <div class="card">
+          <h2>Recent Orders</h2>
+          <div id="orders-list" class="orders-list"></div>
+        </div>
+      </section>
+
+      <section id="view-ai" class="view">
+        <div class="ai-grid">
+          <div class="card">
+            <h2>Recommendations</h2>
+            <p class="card-desc">Frequently bought together</p>
+            <ul id="ai-recommendations" class="list-plain"></ul>
+          </div>
+          <div class="card">
+            <h2>Anomalies</h2>
+            <p class="card-desc">Unusual orders for review</p>
+            <ul id="ai-anomalies" class="list-plain"></ul>
+          </div>
+          <div class="card card-wide">
+            <h2>Smart Search</h2>
+            <input type="text" id="ai-search" class="input-search" placeholder="Try: SKU, tenant, or status">
+            <div id="ai-search-results" class="search-results"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Transactional Outbox Workflow</span>
+    </footer>
+  </div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
